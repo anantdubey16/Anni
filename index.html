@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2 Years With You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: var(--theme-gradient, linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb, #ffb199));
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            touch-action: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            perspective: 1200px;
+            transition: background 0.8s ease;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Theme Styles */
+        body.theme-sunset {
+            --theme-gradient: linear-gradient(-45deg, #ff512f, #f09819, #ff6a88, #ff99ac, #ffd194);
+            --theme-accent: #ff7448;
+        }
+
+        body.theme-ocean {
+            --theme-gradient: linear-gradient(-45deg, #00c6ff, #0072ff, #48c6ef, #6f86d6, #89f7fe);
+            --theme-accent: #1688d5;
+        }
+
+        body.theme-lavender {
+            --theme-gradient: linear-gradient(-45deg, #aa86e8, #d6a4a4, #e0c3fc, #b38fef, #cbb4d4);
+            --theme-accent: #9068d7;
+        }
+
+        body.theme-midnight {
+            --theme-gradient: linear-gradient(-45deg, #090979, #1c1c54, #302b63, #24243e, #5b4b8a);
+            --theme-accent: #6255a5;
+        }
+
+        body.theme-rose {
+            --theme-gradient: linear-gradient(-45deg, #ff9a9e, #fecfef, #ffb199, #ffd1dc, #fbc2eb);
+            --theme-accent: #ff5e7d;
+        }
+
+        /* Screens */
+        .screen {
+            position: absolute;
+            z-index: 200;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            transition: opacity 1s ease, transform 1s ease;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.1);
+        }
+
+        h1.title {
+            font-family: 'Dancing Script', cursive;
+            color: #fff;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-size: clamp(3rem, 11vw, 5.2rem);
+            margin-bottom: 18px;
+            line-height: 1.05;
+        }
+
+        .intro-eyebrow {
+            color: rgba(255,255,255,.92);
+            font-size: clamp(.72rem, 2.5vw, .92rem);
+            letter-spacing: .32em;
+            text-transform: uppercase;
+            margin: 0 0 8px;
+        }
+
+        .intro-note {
+            color: rgba(255,255,255,.92);
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.25rem, 5vw, 1.8rem);
+            margin: 0 0 24px;
+            text-shadow: 0 2px 10px rgba(0,0,0,.12);
+        }
+
+        .start-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: #fff;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .start-btn:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        /* Ambient Hearts */
+        .ambient-heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 24px;
+            pointer-events: none;
+            animation: floatHeart linear infinite;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-20vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* Balloons */
+        .balloon-container {
+            position: absolute;
+            bottom: -150px;
+            animation: floatUp var(--speed) linear forwards;
+            z-index: 50;
+        }
+
+        .balloon {
+            width: 75px;
+            height: 95px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            cursor: pointer;
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.15), 0 15px 25px rgba(0,0,0,0.1);
+            animation: wobble var(--wobble-speed) ease-in-out infinite alternate;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 14px solid inherit;
+        }
+
+        .balloon-text {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.5rem;
+            font-weight: bold;
+            pointer-events: none;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        @keyframes floatUp {
+            0% { bottom: -150px; }
+            100% { bottom: 120vh; }
+        }
+
+        @keyframes wobble {
+            0% { transform: translateX(-25px) rotate(-8deg); }
+            100% { transform: translateX(25px) rotate(8deg); }
+        }
+
+        /* Confetti */
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: popOut 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            z-index: 150;
+        }
+
+        @keyframes popOut {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+
+        /* 3D Glass Card Container */
+        .card-wrapper {
+            display: none;
+            position: absolute;
+            z-index: 100;
+            width: 90%;
+            max-width: 360px;
+            perspective: 1000px;
+        }
+
+        .card-wrapper.show {
+            display: block;
+        }
+
+        #memory-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 24px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out; /* For the 3D mouse tracking */
+            animation: cardEntrance 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes cardEntrance {
+            0% { opacity: 0; transform: rotateY(90deg) scale(0.8); }
+            100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+        }
+
+        #memory-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transform: translateZ(30px); /* 3D pop out effect */
+        }
+
+        #memory-card h2 { 
+            margin: 0 0 8px 0; 
+            color: #222; 
+            font-size: 1.6rem; 
+            font-family: 'Dancing Script', cursive;
+            transform: translateZ(20px);
+        }
+        
+        #card-counter { 
+            margin: 0 0 15px 0; 
+            color: #ff0844; 
+            font-size: 0.85rem; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            font-weight: 600;
+            transform: translateZ(10px);
+        }
+        
+        #memory-card p { 
+            color: #444; 
+            font-size: 0.95rem; 
+            line-height: 1.6; 
+            margin-bottom: 25px; 
+            transform: translateZ(15px);
+        }
+
+        #memory-card .start-btn {
+            color: #fff;
+            background: linear-gradient(135deg, #ff4d79, #ff7aa2);
+            border: 0;
+            box-shadow: 0 10px 22px rgba(255, 63, 112, .28);
+        }
+
+        @media (max-height: 700px) {
+            #memory-card { padding: 16px; }
+            #memory-card img { height: 210px; margin-bottom: 12px; }
+            #memory-card p { margin-bottom: 14px; }
+        }
+
+        #finale-screen h1 { font-size: 4rem; margin-bottom: 10px; }
+        #finale-screen p { color: #fff; font-size: 1.1rem; line-height: 1.8; max-width: 400px; text-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+        /* Dropdown Styles */
+        .theme-dropdown {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 300;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-dropdown select {
+            appearance: none;
+            background: transparent;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .theme-dropdown::after {
+            content: '▼';
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: #aaa;
+        }
+
+        .theme-picker {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 8px 7px 12px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.22);
+            border: 1px solid rgba(255,255,255,.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 8px 24px rgba(0,0,0,.10);
+        }
+
+        .theme-picker label {
+            color: #fff;
+            font-size: .78rem;
+            font-weight: 600;
+            text-shadow: 0 1px 4px rgba(0,0,0,.15);
+        }
+
+        .theme-picker select {
+            min-width: 112px;
+            border: 0;
+            border-radius: 999px;
+            outline: 0;
+            padding: 8px 30px 8px 11px;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            background: var(--theme-accent, #ff6f91);
+            cursor: pointer;
+        }
+
+        .theme-picker select option {
+            color: #333;
+            background: #fff;
+        }
+
+        /* Music Control */
+        .music-control {
+            position: absolute;
+            left: 18px;
+            top: 18px;
+            z-index: 500;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255,255,255,.55);
+            border-radius: 50%;
+            background: rgba(255,255,255,.22);
+            color: #fff;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 8px 24px rgba(0,0,0,.10);
+            cursor: pointer;
+            font-size: 19px;
+            transition: transform .25s ease, background .25s ease;
+        }
+
+        .music-control:hover { transform: scale(1.08); }
+        .music-control.playing { background: var(--theme-accent, #ff5e7d); animation: musicPulse 1.8s infinite; }
+
+        @keyframes musicPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.35); }
+            50% { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+        }
+
+        /* Custom scrollbar for WebKit browsers */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="anniversary-music" preload="auto">
+        <source src="music/AudioTranscriberAI_Abdul Hannan &amp; Rovalio - Iraaday (Official Music Video).mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-control" class="music-control" type="button" aria-label="Play background music" onclick="toggleMusic()">♫</button>
+
+    <div class="theme-picker">
+        <label for="theme-select">Theme</label>
+        <select id="theme-select" aria-label="Choose page theme" onchange="applyTheme(this.value)">
+            <option value="rose">Rose Pink</option>
+            <option value="sunset">Sunset</option>
+            <option value="ocean">Ocean Blue</option>
+            <option value="lavender">Lavender</option>
+            <option value="midnight">Midnight</option>
+        </select>
+    </div>
+
+    <!-- Intro Screen -->
+    <div id="intro-screen" class="screen">
+        <p class="intro-eyebrow">A little story of us</p>
+        <h1 class="title">Happy 2nd Anniversary</h1>
+        <p class="intro-note">Two years. So many memories. One beautiful us.</p>
+        <button class="start-btn" onclick="startExperience()">Pop a memory ❤️</button>
+    </div>
+
+    <!-- The 3D Memory Card Wrapper -->
+    <div id="card-wrapper" class="card-wrapper">
+        <div id="memory-card">
+            <div id="card-counter">Memory 1 of 25</div>
+            <img id="card-img" src="" alt="Our memory">
+            <h2 id="card-title">Title</h2>
+            <p id="card-desc">Description</p>
+            <button class="start-btn" onclick="closeCard()" style="padding: 10px 30px; font-size: 1rem; animation: none;">Keep Our Story Going</button>
+        </div>
+    </div>
+
+    <!-- Grand Finale Screen -->
+    <div id="finale-screen" class="screen hidden">
+        <p class="intro-eyebrow">Two years, and only the beginning</p>
+        <h1 class="title">I Love You</h1>
+        <p>Thank you for every laugh, every selfie, every adventure, and every ordinary moment that became magical with you. I would choose you in every lifetime — in every silly photo, every quiet sunset, and every tomorrow still waiting for us. ❤️</p>
+        <button class="start-btn" onclick="location.reload()" style="margin-top:12px; animation:none">Relive Our Story ↻</button>
+    </div>
+
+    <script>
+        // A little story for every photo
+        const memories = [
+            { title: "My Happy Place", desc: "The first time I saw that bright smile — and realized one photo could hold an entire universe.", image: "images/WhatsApp Image 2026-12-06 at 5.41.28 PM.jpeg" },
+            { title: "Tiny Smiles, Big Love", desc: "Your cutest little moments — with enough mischief to make an ordinary day unforgettable.", image: "images/WhatsApp Image 2026-12-06 at 5.41.28 PM (1).jpeg" },
+            { title: "You & Me", desc: "Close, comfortable, and completely us. Every moment feels better when we are side by side.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM.jpeg" },
+            { title: "The Perfect Together", desc: "Two imperfect people, making one beautiful story. This one is my favorite kind of forever.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (1).jpeg" },
+            { title: "My Sunflower", desc: "That golden glow around you is real — you bring warmth wherever you go.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (2).jpeg" },
+            { title: "Sweet Tooth", desc: "Mid-bite, mid-laugh, completely adorable. Even a simple snack becomes a memory with you.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (3).jpeg" },
+            { title: "Foodies in Love", desc: "Good food, louder laughs, and one more plate to share. Us at our happiest.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (4).jpeg" },
+            { title: "The Goofy One", desc: "Making faces, breaking rules of normal photography, and somehow making every picture perfect.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (5).jpeg" },
+            { title: "Soft Moments", desc: "No filters, no pretending — just the softest, realest version of our love.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (6).jpeg" },
+            { title: "Our Little Adventure", desc: "Every road, road trip, and unexpected turn is better when I have you beside me.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (7).jpeg" },
+            { title: "Our Kind of Silly", desc: "The kind of happiness that only makes sense to us — and makes everyone else smile too.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (8).jpeg" },
+            { title: "One More Selfie", desc: "We never need a special occasion. A random minute with you is already worth remembering.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (9).jpeg" },
+            { title: "Caught in a Kiss", desc: "Two people completely lost in their own little world — exactly where I want to stay.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (10).jpeg" },
+            { title: "My Forever Teammate", desc: "Through every late night, long drive, and crazy plan — I always want you on my team.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (11).jpeg" },
+            { title: "Just Us Being Us", desc: "Unfiltered, spontaneous, and a little chaotic — but the best kind of chaos.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (12).jpeg" },
+            { title: "Golden Hour Love", desc: "Even the sunset looked jealous when it saw how beautifully we glow together.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (13).jpeg" },
+            { title: "My Favorite View", desc: "Mountains, skies, and city lights — but somehow I still look at you first.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (14).jpeg" },
+            { title: "Laughing Without Reason", desc: "The laughter in this picture says everything: being with you feels easy and joyful.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (15).jpeg" },
+            { title: "All the Little Things", desc: "The glances, the giggles, the holding hands — every little thing became a big part of us.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (16).jpeg" },
+            { title: "A Day to Remember", desc: "A beautiful place, the right person, and a moment I would relive a thousand times.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (17).jpeg" },
+            { title: "Close to Your Heart", desc: "No map, no compass — only the feeling that I am exactly where I belong.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (18).jpeg" },
+            { title: "My Safe Place", desc: "In crowded rooms or quiet sunsets, your presence has always felt like home.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (19).jpeg" },
+            { title: "The Smiles We Share", desc: "This smile has survived bad days and celebrated wonderful ones. It is one of my greatest treasures.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (20).jpeg" },
+            { title: "The Ones Who Choose Us", desc: "Every memory is sweeter because we chose each other again, every single day.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (21).jpeg" },
+            { title: "Still Falling for You", desc: "Two years later, and somehow I am still discovering new reasons to love you.", image: "images/WhatsApp Image 2026-12-06 at 5.41.33 PM (22).jpeg" }
+        ];
+
+        let memoryIndex = 0;
+        let isCardOpen = false;
+        let gameActive = false;
+        let waitingForMusic = false;
+
+        const colors = [
+            'radial-gradient(circle at 30% 30%, #ff0844, #ffb199)',
+            'radial-gradient(circle at 30% 30%, #f6d365, #fda085)',
+            'radial-gradient(circle at 30% 30%, #84fab0, #8fd3f4)',
+            'radial-gradient(circle at 30% 30%, #a18cd1, #fbc2eb)',
+            'radial-gradient(circle at 30% 30%, #4facfe, #00f2fe)'
+        ];
+
+        const music = document.getElementById('anniversary-music');
+        const musicControl = document.getElementById('music-control');
+
+        function updateMusicButton() {
+            const isPlaying = !music.paused;
+            musicControl.classList.toggle('playing', isPlaying);
+            musicControl.innerHTML = isPlaying ? '❚❚' : '♫';
+            musicControl.setAttribute('aria-label', isPlaying ? 'Pause background music' : 'Play background music');
+        }
+
+        function playMusic() {
+            music.play().then(updateMusicButton).catch(() => updateMusicButton());
+        }
+
+        function toggleMusic() {
+            if (music.paused) playMusic();
+            else {
+                music.pause();
+                updateMusicButton();
+            }
+        }
+
+        music.addEventListener('play', updateMusicButton);
+        music.addEventListener('pause', updateMusicButton);
+        music.addEventListener('ended', () => {
+            if (waitingForMusic) triggerFinale();
+        });
+
+        document.addEventListener('pointerdown', () => {
+            if (music.paused) playMusic();
+        }, { once: true });
+
+        // Browsers allow playback after user interaction; also try automatically on load.
+        playMusic();
+
+        const themeClasses = ['theme-rose', 'theme-sunset', 'theme-ocean', 'theme-lavender', 'theme-midnight'];
+
+        function applyTheme(theme) {
+            document.body.classList.remove(...themeClasses);
+            if (theme !== 'rose') document.body.classList.add(`theme-${theme}`);
+
+            localStorage.setItem('anniversary-theme', theme);
+
+            const accentColors = {
+                rose: '#ff5e7d',
+                sunset: '#ff7448',
+                ocean: '#1688d5',
+                lavender: '#9068d7',
+                midnight: '#6255a5'
+            };
+            document.body.style.setProperty('--theme-accent', accentColors[theme]);
+
+            // Theme changes must never interrupt the balloons, music, or memory card.
+            document.body.dataset.theme = theme;
+        }
+
+        const savedTheme = localStorage.getItem('anniversary-theme') || 'rose';
+        document.getElementById('theme-select').value = savedTheme;
+        applyTheme(savedTheme);
+
+        function startExperience() {
+            playMusic();
+            document.getElementById('intro-screen').classList.add('hidden');
+            setTimeout(() => {
+                document.getElementById('intro-screen').style.display = 'none';
+                gameActive = true;
+                spawnBalloon();
+                setTimeout(spawnBalloon, 800);
+                createAmbientHearts();
+            }, 1000);
+        }
+
+        function createAmbientHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'ambient-heart';
+                const symbols = ['✨', '💗', '♥', '⭐', '🌟', '🤍', '•'];
+                heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (5 + Math.random() * 7) + 's';
+                heart.style.fontSize = (14 + Math.random() * 22) + 'px';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 12000);
+            }, 350);
+        }
+
+        function popConfetti(x, y) {
+            for (let i = 0; i < 60; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Mix of circles and squares
+                if(Math.random() > 0.5) particle.style.borderRadius = '0';
+                
+                particle.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+
+                const tx = (Math.random() - 0.5) * 500; 
+                const ty = (Math.random() - 0.5) * 500;
+                
+                particle.style.setProperty('--tx', `${tx}px`);
+                particle.style.setProperty('--ty', `${ty}px`);
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 800);
+            }
+        }
+
+        function popBalloon(event, container) {
+            if (isCardOpen || !gameActive) return;
+            if (!memories[memoryIndex]) {
+                container.remove();
+                return;
+            }
+
+            isCardOpen = true;
+
+            const rect = container.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+
+            popConfetti(x, y);
+            container.remove();
+
+            const mem = memories[memoryIndex];
+            document.getElementById('card-counter').innerText = `Memory ${memoryIndex + 1} of ${memories.length}`;
+            const cardImage = document.getElementById('card-img');
+            cardImage.style.opacity = '0';
+            cardImage.onload = () => cardImage.style.opacity = '1';
+            cardImage.onerror = () => {
+                cardImage.style.opacity = '1';
+                cardImage.alt = 'This photo could not be loaded';
+            };
+            cardImage.src = mem.image;
+            document.getElementById('card-title').innerText = mem.title;
+            document.getElementById('card-desc').innerText = mem.desc;
+
+            // Show card
+            const wrapper = document.getElementById('card-wrapper');
+            const card = document.getElementById('memory-card');
+            
+            // Reset animation
+            card.style.animation = 'none';
+            wrapper.classList.add('show');
+            
+            setTimeout(() => {
+                card.style.animation = 'cardEntrance 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
+            }, 10);
+
+            memoryIndex++;
+        }
+
+        function closeCard() {
+            const wrapper = document.getElementById('card-wrapper');
+            const card = document.getElementById('memory-card');
+            
+            card.style.animation = 'none';
+            card.style.opacity = '0';
+            card.style.transform = 'rotateY(-90deg) scale(0.8)';
+            card.style.transition = 'all 0.4s ease-in';
+            
+            setTimeout(() => {
+                wrapper.classList.remove('show');
+                isCardOpen = false;
+                
+                if (memoryIndex >= memories.length) {
+                    waitingForMusic = true;
+                    gameActive = true;
+
+                    // Keep balloons continuing until the song naturally finishes.
+                    if (!document.querySelector('.balloon-container')) spawnBalloon();
+
+                    if (music.ended) triggerFinale();
+                }
+            }, 400);
+        }
+
+        function triggerFinale() {
+            waitingForMusic = false;
+            gameActive = false;
+            document.querySelectorAll('.balloon-container').forEach(b => b.remove());
+            
+            setTimeout(() => popConfetti(window.innerWidth * 0.2, window.innerHeight * 0.8), 100);
+            setTimeout(() => popConfetti(window.innerWidth * 0.8, window.innerHeight * 0.5), 300);
+            setTimeout(() => popConfetti(window.innerWidth * 0.5, window.innerHeight * 0.2), 600);
+            setTimeout(() => popConfetti(window.innerWidth * 0.5, window.innerHeight * 0.5), 900);
+            
+            const finale = document.getElementById('finale-screen');
+            finale.classList.remove('hidden');
+        }
+
+        function spawnBalloon() {
+            if (!isCardOpen && gameActive) {
+                const container = document.createElement('div');
+                container.className = 'balloon-container';
+                container.style.left = Math.random() * (window.innerWidth - 80) + 'px';
+                
+                const speed = 7 + Math.random() * 5; 
+                container.style.setProperty('--speed', `${speed}s`);
+
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.innerHTML = ``;
+                
+                const wobbleSpeed = 1.2 + Math.random();
+                balloon.style.setProperty('--wobble-speed', `${wobbleSpeed}s`);
+                
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.background = randomColor;
+                balloon.style.borderBottomColor = randomColor;
+
+                container.appendChild(balloon);
+
+                balloon.addEventListener('click', (e) => popBalloon(e, container));
+                balloon.addEventListener('touchstart', (e) => { e.preventDefault(); popBalloon(e, container); }, {passive: false});
+
+                document.body.appendChild(container);
+
+                setTimeout(() => {
+                    if (container.parentNode) container.remove();
+                }, speed * 1000);
+            }
+
+            if (gameActive) {
+                setTimeout(spawnBalloon, 1000 + Math.random() * 1500);
+            }
+        }
+
+        // 3D Card Hover Effect (Tracks finger drag / mouse move)
+        const card = document.getElementById('memory-card');
+        const wrapper = document.getElementById('card-wrapper');
+        
+        function handleMove(e) {
+            if(!isCardOpen) return;
+            const x = e.touches ? e.touches[0].clientX : e.clientX;
+            const y = e.touches ? e.touches[0].clientY : e.clientY;
+            
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            
+            // Calculate tilt degrees (max 15 deg)
+            const rotateX = ((centerY - y) / centerY) * 15;
+            const rotateY = ((x - centerX) / centerX) * 15;
+            
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        }
+
+        function resetTilt() {
+            if(!isCardOpen) return;
+            card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        }
+
+        document.addEventListener('mousemove', handleMove);
+        document.addEventListener('touchmove', handleMove);
+        document.addEventListener('mouseup', resetTilt);
+        document.addEventListener('touchend', resetTilt);
+    </script>
+</body>
+</html>
